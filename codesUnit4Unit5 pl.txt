@@ -1,0 +1,151 @@
+UNIT IV — STRUCTURE
+Question: Student Marks: Write a C program using a structure to store a student's
+roll number, name, and marks in two subjects. Calculate and display the total marks.
+
+#include <stdio.h>
+struct Student {
+ int roll;
+ char name[50];
+ int marks1;
+ int marks2;
+};
+int main() {
+ struct Student s;
+ int total;
+ printf("Enter roll number: ");
+ scanf("%d", &s.roll);
+ printf("Enter name: ");
+ scanf(" %49[^\n]", s.name);
+ printf("Enter marks in subject 1: ");
+ scanf("%d", &s.marks1);
+ printf("Enter marks in subject 2: ");
+ scanf("%d", &s.marks2);
+ total = s.marks1 + s.marks2;
+ printf("\n--- Student Marks ---\n");
+ printf("Roll Number : %d\n", s.roll);
+ printf("Name        : %s\n", s.name);
+ printf("Subject 1   : %d\n", s.marks1);
+ printf("Subject 2   : %d\n", s.marks2);
+ printf("Total Marks : %d\n", total);
+ return 0;
+}
+
+
+UNIT IV — ARRAY OF STRUCTURE
+Question: Bank Account Details: Write a C program to accept the details of N bank
+accounts (account number, account holder name, and balance) using an array of
+structures and display the details.
+
+#include <stdio.h>
+struct Account {
+ long accNo;
+ char name[50];
+ float balance;
+};
+int main() {
+ struct Account a[50];
+ int n, i;
+ printf("Enter number of accounts: ");
+ scanf("%d", &n);
+ for (i = 0; i < n; i++) {
+  printf("\nEnter details of account %d\n", i + 1);
+  printf("Account Number: ");
+  scanf("%ld", &a[i].accNo);
+  printf("Account Holder Name: ");
+  scanf(" %49[^\n]", a[i].name);
+  printf("Balance: ");
+  scanf("%f", &a[i].balance);
+ }
+ printf("\n--- Bank Account Details ---\n");
+ for (i = 0; i < n; i++) {
+  printf("\nAccount %d\n", i + 1);
+  printf("Account Number : %ld\n", a[i].accNo);
+  printf("Holder Name    : %s\n", a[i].name);
+  printf("Balance        : %.2f\n", a[i].balance);
+ }
+ return 0;
+}
+
+
+UNIT IV — STRING OPERATIONS (WITHOUT BUILT-IN FUNCTIONS)
+Question: Palindrome Check: Write a C program to check whether the given string is a
+palindrome or not. Assume the input string is "MADAM".
+
+#include <stdio.h>
+int main() {
+ char str[] = "MADAM";
+ int len = 0, i, flag = 1;
+ while (str[len] != '\0') {
+  len++;
+ }
+ for (i = 0; i < len / 2; i++) {
+  if (str[i] != str[len - 1 - i]) {
+   flag = 0;
+   break;
+  }
+ }
+ if (flag == 1)
+  printf("%s is a palindrome.\n", str);
+ else
+  printf("%s is not a palindrome.\n", str);
+ return 0;
+}
+
+
+UNIT V — POINTER
+Question: Divide Two Numbers using Pointers: Write a program to divide two numbers
+using pointers.
+
+#include <stdio.h>
+int main() {
+ int a, b;
+ float result;
+ int *p, *q;
+ printf("Enter two numbers: ");
+ scanf("%d %d", &a, &b);
+ p = &a;
+ q = &b;
+ if (*q == 0) {
+  printf("Division by zero is not possible.\n");
+ } else {
+  result = (float)(*p) / (*q);
+  printf("Quotient = %.2f\n", result);
+ }
+ return 0;
+}
+
+
+Question: Sum of Three Numbers using Pointers: Write a program to calculate the sum
+of three numbers using pointers.
+
+#include <stdio.h>
+int main() {
+ int a, b, c, sum;
+ int *p, *q, *r;
+ printf("Enter three numbers: ");
+ scanf("%d %d %d", &a, &b, &c);
+ p = &a;
+ q = &b;
+ r = &c;
+ sum = *p + *q + *r;
+ printf("Sum = %d\n", sum);
+ return 0;
+}
+
+
+UNIT V — DOUBLE POINTER
+Question: Display the Value of a Variable using a Double Pointer: Write a program to
+display the value of a variable using a double pointer.
+
+#include <stdio.h>
+int main() {
+ int a = 100;
+ int *p;
+ int **pp;
+ p = &a;
+ pp = &p;
+ printf("Value of a using variable       = %d\n", a);
+ printf("Value of a using pointer        = %d\n", *p);
+ printf("Value of a using double pointer = %d\n", **pp);
+ return 0;
+}
