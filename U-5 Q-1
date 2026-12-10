@@ -1,0 +1,30 @@
+UNIT V — POINTER
+Question: Divide Two Numbers using Pointers: Write a program to divide two numbers
+using pointers.
+ 
+#include <stdio.h>
+int main() {
+ int a, b;
+ float result;
+ int *p, *q;
+ printf("Enter two numbers: ");
+ scanf("%d %d", &a, &b);
+ p = &a;
+ q = &b;
+ if (*q == 0) {
+  printf("Division by zero is not possible.\n");
+ } else {
+  result = (float)(*p) / (*q);
+  printf("Quotient = %.2f\n", result);
+ }
+ return 0;
+}
+ 
+Output 1:
+Enter two numbers: 20 8
+Quotient = 2.50
+ 
+Output 2:
+Enter two numbers: 10 0
+Division by zero is not possible.
+ 
