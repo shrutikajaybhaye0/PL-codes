@@ -1,0 +1,25 @@
+Q3 check voting eligibility
+
+#include<stdio.h>
+int main () {
+int a;
+printf("enter age:");
+scanf("%d",&a);
+if (a>=18)
+{
+printf("eligible for voting");
+}
+else
+{
+printf("not eligible for voting");
+}
+return 0;
+}
+
+Output 1:
+enter age:20
+eligible for voting
+
+Output 2:
+enter age:15
+not eligible for voting
