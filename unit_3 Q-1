@@ -1,0 +1,37 @@
+#include <stdio.h>
+ 
+struct Watch
+{
+    char brand[50];
+    float price;
+    int warranty;
+};
+ 
+int main()
+{
+    struct Watch w;
+ 
+    printf("Enter watch brand: ");
+    scanf("%49s", w.brand);
+    printf("Enter price: ");
+    scanf("%f", &w.price);
+    printf("Enter warranty (in years): ");
+    scanf("%d", &w.warranty);
+ 
+    printf("\n--- Watch Details ---\n");
+    printf("Brand    : %s\n", w.brand);
+    printf("Price    : %.2f\n", w.price);
+    printf("Warranty : %d year(s)\n", w.warranty);
+ 
+    return 0;
+}
+ 
+Output:
+Enter watch brand: Titan
+Enter price: 2499.50
+Enter warranty (in years): 2
+ 
+--- Watch Details ---
+Brand    : Titan
+Price    : 2499.50
+Warranty : 2 year(s)
