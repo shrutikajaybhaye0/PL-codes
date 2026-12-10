@@ -1,0 +1,20 @@
+Q2 Write a program to accept two integers and display their sum, difference, product, and quotient.
+
+#include<stdio.h>
+int main () {
+int a,b;
+printf("enter two number");
+scanf("%d %d",&a,&b);
+printf("a+b = %d\n",a+b);
+printf("a-b = %d\n",a-b);
+printf("a*b = %d\n",a*b);
+printf("a/b = %d\n",a/b);
+return 0;
+}
+
+Output:
+enter two number20 5
+a+b = 25
+a-b = 15
+a*b = 100
+a/b = 4
