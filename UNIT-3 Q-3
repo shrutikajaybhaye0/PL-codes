@@ -1,0 +1,74 @@
+Q3. Restaurant Bill (Array of Structures)
+Write a C program to accept the details of N food items (item name,
+quantity ordered, and price per item) using an array of structures.
+Calculate and display the cost of each item and the grand total bill.
+ 
+#include <stdio.h>
+ 
+struct Food
+{
+    char name[50];
+    int quantity;
+    float price;
+};
+ 
+int main()
+{
+    struct Food f[50];
+    int n, i;
+    float cost, grandTotal = 0;
+ 
+    printf("Enter number of food items: ");
+    scanf("%d", &n);
+ 
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of item %d\n", i + 1);
+        printf("Item name: ");
+        scanf("%49s", f[i].name);
+        printf("Quantity: ");
+        scanf("%d", &f[i].quantity);
+        printf("Price per item: ");
+        scanf("%f", &f[i].price);
+    }
+ 
+    printf("\n--- Restaurant Bill ---\n");
+    for (i = 0; i < n; i++)
+    {
+        cost = f[i].quantity * f[i].price;
+        grandTotal = grandTotal + cost;
+ 
+        printf("%s | Qty: %d | Price: %.2f | Cost: %.2f\n",
+               f[i].name, f[i].quantity, f[i].price, cost);
+    }
+ 
+    printf("\nGrand Total = %.2f\n", grandTotal);
+ 
+    return 0;
+}
+ 
+Output:
+Enter number of food items: 3
+ 
+Enter details of item 1
+Item name: Pizza
+Quantity: 2
+Price per item: 250
+ 
+Enter details of item 2
+Item name: Burger
+Quantity: 3
+Price per item: 120
+ 
+Enter details of item 3
+Item name: Coffee
+Quantity: 2
+Price per item: 80
+ 
+--- Restaurant Bill ---
+Pizza | Qty: 2 | Price: 250.00 | Cost: 500.00
+Burger | Qty: 3 | Price: 120.00 | Cost: 360.00
+Coffee | Qty: 2 | Price: 80.00 | Cost: 160.00
+ 
+Grand Total = 1020.00
+ 
