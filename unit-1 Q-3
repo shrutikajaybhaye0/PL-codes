@@ -1,0 +1,23 @@
+Q3 Write a program to accept two float numbers and display their sum, difference, product, and quotient.
+
+#include<stdio.h>
+int main () {
+float a,b;
+printf("enter number a:");
+scanf("%f",&a);
+printf("enter number b:");
+scanf("%f",&b);
+printf("a+b = %f\n",a+b);
+printf("a-b = %f\n",a-b);
+printf("a*b = %f\n",a*b);
+printf("a/b = %f\n",a/b);
+return 0;
+}
+
+Output:
+enter number a:10.5
+enter number b:2.5
+a+b = 13.000000
+a-b = 8.000000
+a*b = 26.250000
+a/b = 4.200000
