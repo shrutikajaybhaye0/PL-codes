@@ -1,0 +1,22 @@
+UNIT V — DOUBLE POINTER
+Question: Display the Value of a Variable using a Double Pointer: Write a program to
+display the value of a variable using a double pointer.
+ 
+#include <stdio.h>
+int main() {
+ int a = 100;
+ int *p;
+ int **pp;
+ p = &a;
+ pp = &p;
+ printf("Value of a using variable       = %d\n", a);
+ printf("Value of a using pointer        = %d\n", *p);
+ printf("Value of a using double pointer = %d\n", **pp);
+ return 0;
+}
+ 
+Output:
+Value of a using variable       = 100
+Value of a using pointer        = 100
+Value of a using double pointer = 100
+ 
